@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="format-detection" content="telephone=no,email=no,address=no" />
+    <title>镜城周议程 | AGI时代社会抉择</title>
+    <meta
+      name="description"
+      content="每周随机事件、三选一决策、多结局的社会模拟H5游戏。10分钟一局，体验AGI时代的城市治理挑战。"
+    />
+    <meta property="og:title" content="镜城周议程" />
+    <meta
+      property="og:description"
+      content="10分钟一局，做出你的社会抉择，解锁不同未来结局。"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+
+    <main class="app">
+      <section id="screen-home" class="screen active">
+        <div class="hero">
+          <p class="chip">AGI社会模拟</p>
+          <h1>镜城周议程</h1>
+          <p class="subtitle">
+            你将管理一座刚进入AGI时代的城市，在16周内应对每周突发变化。
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <p class="label">已解锁结局</p>
+            <p id="meta-endings" class="value">0</p>
+          </article>
+          <article class="stat-card">
+            <p class="label">最高韧性分</p>
+            <p id="meta-best-score" class="value">0</p>
+          </article>
+          <article class="stat-card">
+            <p class="label">总游玩局数</p>
+            <p id="meta-runs" class="value">0</p>
+          </article>
+          <article class="stat-card">
+            <p class="label">今日挑战种子</p>
+            <p id="meta-daily-seed" class="value">-</p>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-new-run" class="btn btn-primary">开始新局</button>
+          <button id="btn-daily-run" class="btn btn-secondary">今日挑战</button>
+        </div>
+
+        <details class="howto">
+          <summary>玩法说明</summary>
+          <ol>
+            <li>每周会出现随机社会事件，请从3个决策中选择1个。</li>
+            <li>你的选择会改变6项城市指标，并影响后续事件分支。</li>
+            <li>坚持16周或提前触发危机，即进入结算并得到一个结局。</li>
+            <li>可反复游玩解锁更多结局，并分享你的挑战种子给朋友。</li>
+          </ol>
+        </details>
+      </section>
+
+      <section id="screen-game" class="screen">
+        <header class="topbar">
+          <div class="week-pill">
+            <span id="week-now">第1周</span>
+            <span class="divider">/</span>
+            <span id="week-total">16周</span>
+          </div>
+          <div class="seed-pill">Seed <span id="seed-text">0</span></div>
+        </header>
+
+        <div class="progress-wrap">
+          <div id="week-progress" class="progress-bar"></div>
+        </div>
+
+        <section class="dashboard">
+          <div class="meter">
+            <p>民生</p>
+            <div class="track"><div id="meter-livelihood" class="fill"></div></div>
+            <span id="value-livelihood" class="num">50</span>
+          </div>
+          <div class="meter">
+            <p>秩序</p>
+            <div class="track"><div id="meter-order" class="fill"></div></div>
+            <span id="value-order" class="num">50</span>
+          </div>
+          <div class="meter">
+            <p>创新</p>
+            <div class="track"><div id="meter-innovation" class="fill"></div></div>
+            <span id="value-innovation" class="num">50</span>
+          </div>
+          <div class="meter">
+            <p>信任</p>
+            <div class="track"><div id="meter-trust" class="fill"></div></div>
+            <span id="value-trust" class="num">50</span>
+          </div>
+          <div class="meter">
+            <p>自主</p>
+            <div class="track"><div id="meter-agency" class="fill"></div></div>
+            <span id="value-agency" class="num">50</span>
+          </div>
+          <div class="meter">
+            <p>财政</p>
+            <div class="track"><div id="meter-budget" class="fill"></div></div>
+            <span id="value-budget" class="num">58</span>
+          </div>
+        </section>
+
+        <article class="event-card">
+          <p id="trend-line" class="trend">时代风向：-</p>
+          <h2 id="event-title">事件标题</h2>
+          <p id="event-body" class="event-body">事件描述</p>
+          <div id="options-wrap" class="options-wrap"></div>
+        </article>
+
+        <aside class="news-box">
+          <p class="news-title">城市快报</p>
+          <p id="news-line" class="news-line">系统准备中...</p>
+        </aside>
+      </section>
+
+      <section id="screen-result" class="screen">
+        <div class="result-hero">
+          <p class="chip">结算报告</p>
+          <h2 id="ending-title">结局名</h2>
+          <p id="ending-flavor" class="ending-flavor">结局说明</p>
+        </div>
+
+        <div class="result-grid">
+          <article class="stat-card">
+            <p class="label">韧性总分</p>
+            <p id="result-score" class="value">0</p>
+          </article>
+          <article class="stat-card">
+            <p class="label">生存周数</p>
+            <p id="result-weeks" class="value">0</p>
+          </article>
+          <article class="stat-card">
+            <p class="label">结局收集</p>
+            <p id="result-endings" class="value">0</p>
+          </article>
+          <article class="stat-card">
+            <p class="label">挑战种子</p>
+            <p id="result-seed" class="value">0</p>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-restart" class="btn btn-primary">再来一局</button>
+          <button id="btn-share" class="btn btn-secondary">分享成绩</button>
+        </div>
+        <div class="action-row">
+          <button id="btn-copy-link" class="btn btn-ghost">复制挑战链接</button>
+          <button id="btn-back-home" class="btn btn-ghost">返回首页</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./game.js" defer></script>
+  </body>
+</html>
